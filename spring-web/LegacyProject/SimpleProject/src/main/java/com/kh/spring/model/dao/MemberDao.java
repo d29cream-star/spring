@@ -1,0 +1,8 @@
+package com.kh.spring.model.dao;
+
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class MemberDao {
+
+}
