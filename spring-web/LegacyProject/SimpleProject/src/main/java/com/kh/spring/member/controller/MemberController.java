@@ -1,13 +1,20 @@
-package com.kh.spring.controller;
+package com.kh.spring.member.controller;
+
+import javax.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.kh.spring.model.dto.MemberDto;
-import com.kh.spring.model.service.MemberService;
+import com.kh.spring.member.model.dto.MemberDto;
+import com.kh.spring.member.model.service.MemberService;
+
+import lombok.RequiredArgsConstructor;
 
 @Controller
+@RequiredArgsConstructor
 public class MemberController {
 	
 	//@RequestMapping("login")
@@ -40,16 +47,49 @@ public class MemberController {
 		md.setMemberPwd(pwd);
 		return "main";
 	}*/
+	
 	@Autowired
 	private MemberService memberService;
 	
+	
 	@RequestMapping("login")
-	public String login(MemberDto member) {
+	public String login(MemberDto member, HttpSession session) {
 	//	System.out.printf("id : %s, pwd : %s", member.getMemberId(), member.getMemberPwd());
 	
-		memberService.login(member);
+		MemberDto userInfo = memberService.login(member);
 		
-		return "main";
+		if(userInfo != null) {
+			session.setAttribute("loginMember", userInfo);
+			//localhost:8000/spring/
+			return "redirect:/";
+			
+		}else {
+			session.setAttribute("msg","로그인에 실패했습니다.");
+			return "include/error_page";
+		}
+
 	}
 	
+	/* 생성자 주입	
+	private final MemberService memberService;
+	
+	@Autowired
+	public MemberController(MemberService memberService) {
+		this.memberService = memberService;
+	}
+	*/
+	
+	@GetMapping("join")
+	public String join() {
+		return "member/join";
+	}
+	
+	@PostMapping("members")
+	public String signUp(MemberDto member)	{
+		//System.out.println(member);
+		memberService.signUp(member);
+		
+		return "redirect:/";
+	}
+
 }
