@@ -7,12 +7,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.kh.spring.member.model.dto.MemberDto;
 import com.kh.spring.member.model.service.MemberService;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Controller
 @RequiredArgsConstructor
 public class MemberController {
@@ -89,6 +92,28 @@ public class MemberController {
 		//System.out.println(member);
 		memberService.signUp(member);
 		
+		return "redirect:/";
+	}
+	
+	@GetMapping("logout")
+	public String logout(HttpSession session) {
+		session.removeAttribute("loginMember");
+		return "redirect:/";
+	}
+	
+	@GetMapping("mypage")
+	public String mypage() {
+		return "member/mypage";
+	}
+	
+	@PostMapping("edit")
+	public String update(MemberDto member, HttpSession session) {
+		memberService.update(member, session);
+		return "redirect:mypage";
+	}
+	@PostMapping("delete")
+	public String delete(@RequestParam(value="memberPwd") String memberPwd, HttpSession session) {
+		memberService.delete(session, memberPwd);
 		return "redirect:/";
 	}
 
