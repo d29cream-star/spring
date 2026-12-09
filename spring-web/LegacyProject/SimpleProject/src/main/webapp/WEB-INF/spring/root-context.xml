@@ -19,4 +19,10 @@
 	<bean class="org.mybatis.spring.SqlSessionTemplate" id="sqlSession">
 		<constructor-arg ref="sqlSessionFactory" />
 	</bean>
+	<bean class="org.springframework.web.multipart.commons.CommonsMultipartResolver"
+		  id="multipartResolver">
+		 <property name="maxUploadSize" value="10000000" />
+		 <property name="maxInMemorySize" value="10000000" />
+	</bean>
+	
 </beans>

@@ -6,8 +6,10 @@
 <settings>
 	<setting name="mapUnderscoreToCamelCase" value="true" />
 	<setting name="logImpl" value="STDOUT_LOGGING" />	
+	<setting name="jdbcTypeForNull" value="NULL" />	
 </settings>
 	<mappers>
 		<mapper resource="/mapper/member-mapper.xml"/>
+		<mapper resource="/mapper/board-mapper.xml"/>		
 	</mappers>
 </configuration>
