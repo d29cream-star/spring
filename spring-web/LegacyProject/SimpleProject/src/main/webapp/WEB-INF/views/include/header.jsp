@@ -82,7 +82,7 @@
         <div id="header_2">
             <ul>
                 <li><a href="/spring">HOME</a></li>
-                <li><a href="">공지사항</a></li>
+                <li><a href="/spring/maple">메이플스토리</a></li>
                 <li><a href="/spring/boards">자유게시판</a></li>
                 <li><a href="">사진게시판</a></li>
             </ul>

@@ -30,4 +30,6 @@
 		</interceptor>
 	</interceptors>
 	
+	<context:property-placeholder location="classpath:api.properties" />
+	
 </beans:beans>
