@@ -24,10 +24,10 @@ public interface PracticeMapper {
 	Optional<PracticeDto> select(Long itemNo);
 	
 	@Update("UPDATE TB_ITEM SET ITEM_NAME = #{itemName}, ITEM_QUANTITY = #{itemQuantity} WHERE ITEM_NO = #{itemNo}")
-	void update(Long itemNo);
+	int update(PracticeDto practice);
 
 	@Update("UPDATE TB_ITEM SET RETURNED = 'Y' WHERE ITEM_NO = #{itemNo}")
-	void delete(Long itemNo);
+	int delete(Long itemNo);
 	
 
 }

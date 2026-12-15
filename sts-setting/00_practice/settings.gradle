@@ -1,4 +1,2 @@
-rootProject:
-  name: '00_practice'
-
+rootProject.name = '00_practice'
 

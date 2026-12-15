@@ -25,11 +25,17 @@ public class PracticeService {
 	public PracticeDto select(Long itemNo) {
 		return practiceMapper.select(itemNo).orElseThrow(()-> new ItemNotFoundException("아이템이 없습니다"));
 	}
-	public void update(Long itemNo) {
-		practiceMapper.update(itemNo);
+	public void update(PracticeDto practice) {
+		int result = practiceMapper.update(practice);
+		if(result < 1 ) {
+			throw new ItemNotFoundException("존재하지 않는 아이템입니다.");
+		}
 	}
 	public void delete(Long itemNo) {
-		practiceMapper.delete(itemNo);
+		int result = practiceMapper.delete(itemNo);
+		if(result < 1) {
+			throw new ItemNotFoundException("존재하지 않는 아이템입니다.");
+		}
 	}
 
 }

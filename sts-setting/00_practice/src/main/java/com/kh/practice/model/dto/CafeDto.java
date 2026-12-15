@@ -11,11 +11,11 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class PracticeDto {
+public class CafeDto {
 
-	private int itemId;
+	private int menuId;
 	private String name;
-	private int quantity;
+	private int price;
 	private String category;
 	private String soldOut;
 }

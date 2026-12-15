@@ -42,8 +42,8 @@ public class PracticeController {
 		return ResponseEntity.ok(ApiResponse.success());
 	}
 	@PatchMapping("/{no}")
-	public ResponseEntity<Void> update(@PathVariable("no") Long itemNo){
-		practiceService.update(itemNo);
+	public ResponseEntity<Void> update(@PathVariable("no") PracticeDto practice){
+		practiceService.update(practice);
 		return ResponseEntity.ok().build();
 	}
 	@DeleteMapping("/{no}")
