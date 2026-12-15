@@ -15,4 +15,10 @@ public class ApiResponse<T> {
 	public static <T> ApiResponse<T> success(){
 		return new ApiResponse<>(200, "성공", null);
 	}
+	public static <T> ApiResponse<T> created(T data){
+		return new ApiResponse<>(201,"성공", data);
+	}
+	public static <T> ApiResponse<T> noMenu(){
+		return new ApiResponse<>(400, "실패", null);
+	}
 }
