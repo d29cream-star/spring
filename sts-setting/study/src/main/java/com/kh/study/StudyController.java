@@ -2,6 +2,7 @@ package com.kh.study;
 
 import java.util.Map;
 
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
 @Tag(name="공부용 api", description="영세 작성해보기")
+@CrossOrigin("*")
 @Slf4j
 @RestController
 @RequestMapping("study")

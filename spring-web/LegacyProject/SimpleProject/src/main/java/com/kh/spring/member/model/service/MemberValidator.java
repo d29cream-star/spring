@@ -11,7 +11,7 @@ import com.kh.spring.member.model.dto.MemberDto;
 @Component
 public class MemberValidator {
 	
-	private static final Pattern ID_PATTERN = Pattern.compile("\\w{5,12}$"); // 현업 스타일
+	private static final Pattern ID_PATTERN = Pattern.compile("^\\w{5,12}$"); // 현업 스타일
 	
 	public void validatedMember(MemberDto member) {
 		ID_PATTERN.matcher(member.getMemberId()).matches();

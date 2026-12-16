@@ -31,4 +31,7 @@ public class ApiResponse<T> {
 	public static <T> ApiResponse<T> notFound(){
 		return new ApiResponse<>(404, "잘못된 요청입니다.", null);	
 	}
+	public static <T> ApiResponse<T> notFound(String msg){
+		return new ApiResponse<>(404, msg, null);	
+	}
 }

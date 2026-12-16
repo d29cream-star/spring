@@ -46,6 +46,6 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(HumanNotFoundException.class)
 	public ResponseEntity<ApiResponse<Void>> handleNotFound(HumanNotFoundException e){
 		return ResponseEntity.status(HttpStatus.NOT_FOUND)
-				             .body(ApiResponse.notFound());
+				             .body(ApiResponse.notFound(e.getMessage()));
 	}
 }
