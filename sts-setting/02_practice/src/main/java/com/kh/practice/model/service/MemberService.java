@@ -15,17 +15,20 @@ import lombok.RequiredArgsConstructor;
 public class MemberService {
 	
 	private final MemberMapper memberMapper;
+	private final PasswordEncoder passwordEncoder;
 	
 	public List<MemberDto> selectList() {
 		List<MemberDto> members = memberMapper.selectList();
 		return members;
 	}
 	public void insert(MemberDto member) {
+		passwordEncoder.encode(member.getMemberPwd());
 		memberMapper.insert(member);
 	}
-	public MemberDto select(String keyword) {
-		MemberDto member = memberMapper.select(keyword);
-		return member;
+	public MemberDto select(MemberDto member) {
+		MemberDto loginMember = memberMapper.select(member);
+		passwordEncoder.matches(member.getMemberPwd(), loginMember.getMemberPwd());
+		return loginMember;
 	}
 	public void update(String memberId) {
 		int result = memberMapper.update(memberId);

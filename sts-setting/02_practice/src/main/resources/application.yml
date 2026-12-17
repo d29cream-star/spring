@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: 02_practice
+datasource:
+  property:
+  url:
+  username:
+  password:   
