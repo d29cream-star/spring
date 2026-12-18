@@ -42,9 +42,8 @@ public class HumanService {
 				          .orElseThrow(() -> new HumanNotFoundException("존재하지 않는 회원입니다."));
 	}
 
-	public void update(Long humanNo, HumanDto human) {
-		human.setHumanNo(humanNo);
-		int result = humanMapper.update(human);
+	public void update(Long humanNo,String humanName, int humanAge) {
+		int result = humanMapper.update(humanNo, humanName, humanAge);
 		if(result < 1) {
 			throw new HumanNotFoundException("존재하지 않는 회원입니다.");
 		}

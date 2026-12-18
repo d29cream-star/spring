@@ -48,4 +48,8 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND)
 				             .body(ApiResponse.notFound(e.getMessage()));
 	}
+	@ExceptionHandler(NegativeSeqException.class)
+	public ResponseEntity<ApiResponse<Void>> handleNegativeSeq(NegativeSeqException e){
+		return ResponseEntity.badRequest().body(new ApiResponse<>(400, e.getMessage(), null));
+	}
 }

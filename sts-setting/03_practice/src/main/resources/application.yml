@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: 03_practice
+datasource:
+  driver-class-name: oracle.jdbc.driver.OracleDriver
+  url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
+  username: HOSPITAL
+  password: oracle
+
+mybatis:
+  configuration:
+    jdbc-type-for-null: null
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true

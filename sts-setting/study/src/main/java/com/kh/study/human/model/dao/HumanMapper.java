@@ -27,7 +27,7 @@ public interface HumanMapper {
 	int delete(Long humanNo);
 
 	@Update("UPDATE TB_HUMAN SET HUMAN_NAME = #{humanName}, HUMAN_AGE = #{humanAge} WHERE HUMAN_NO = #{humanNo}")
-	int update(HumanDto human);
+	int update(Long humanNo, String humanName, int humanAge);
 	
 	
 	

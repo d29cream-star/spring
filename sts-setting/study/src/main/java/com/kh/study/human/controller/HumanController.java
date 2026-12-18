@@ -50,8 +50,8 @@ public class HumanController {
 	}
 	@PatchMapping("/{no}")
 	public ResponseEntity<Void> update(@PathVariable("no") Long humanNo,
-										HumanDto human){
-		humanService.update(humanNo,human);
+			 String humanName, int humanAge){
+		humanService.update(humanNo,humanName, humanAge);
 		return ResponseEntity.ok().build();
 	}
 	
