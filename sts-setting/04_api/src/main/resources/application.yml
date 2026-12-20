@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: 04_api
+
+  datasource:
+      url: jdbc:oracle:thin:@127.0.0.1:1521/ORCL
+      driver-class-name: oracle.jdbc.driver.OracleDriver
+      username: JOANNA
+      PASSWORD: whdkssk1
+
+server:
+  port: 8010
+
+mybatis:
+  configuration: 
+    map-underscore-to-camel-case: true 
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    jdbc-type-for-null: null
+    
+    
