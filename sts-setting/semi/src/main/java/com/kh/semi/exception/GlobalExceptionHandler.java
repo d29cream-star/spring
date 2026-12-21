@@ -12,13 +12,13 @@ import lombok.extern.slf4j.Slf4j;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-	@ExceptionHandler(BusinessException.class)
-	public ResponseEntity<ErrorResponse> handleDublicateId(BusinessException e){
+	@ExceptionHandler(DuplicateIdException.class)
+	public ResponseEntity<ErrorResponse> handleDublicateId(DuplicateIdException e){
 		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
 		
 	}
-	@ExceptionHandler(BusinessException.class)
-	public ResponseEntity<ErrorResponse> handleFailInsertMember(BusinessException e){
+	@ExceptionHandler(FailInsertMemberException.class)
+	public ResponseEntity<ErrorResponse> handleFailInsertMember(FailInsertMemberException e){
 		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
 		
 	}

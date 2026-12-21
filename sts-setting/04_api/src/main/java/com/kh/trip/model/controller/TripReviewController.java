@@ -7,11 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 import lombok.RequiredArgsConstructor;
 
 @RequestMapping("{}")
-@RequiredArgsConstructor
-@CrossOrigin("*")
 @RestController
 public class TripReviewController {
 
-	@GetMapping
-	public final 
 }
