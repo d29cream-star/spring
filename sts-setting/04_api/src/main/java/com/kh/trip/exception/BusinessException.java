@@ -1,5 +1,8 @@
 package com.kh.trip.exception;
 
-public class BusinessException {
+public class BusinessException extends RuntimeException{
 
+	public BusinessException (String msg) {
+		super(msg);
+	}
 }
