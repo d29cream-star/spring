@@ -22,4 +22,9 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.badRequest().body(new ErrorResponse(400, e.getMessage(), null));
 		
 	}
+	@ExceptionHandler(CustomAuthenticationException.class)
+	public ResponseEntity<ErrorResponse> handleAuthenticationError(CustomAuthenticationException e){
+		return ResponseEntity.status(401).body(new ErrorResponse(401, e.getMessage(), null));
+		
+	}
 }

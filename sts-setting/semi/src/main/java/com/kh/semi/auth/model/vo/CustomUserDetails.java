@@ -19,7 +19,7 @@ public class CustomUserDetails implements UserDetails{
 	private Collection<? extends GrantedAuthority> authorities;
 	private String status;
 	private Date createDate;
-	private String roll;
+	private String role;
 
 
 }

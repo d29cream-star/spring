@@ -1,20 +1,20 @@
 spring:
   application:
     name: semi
-
   datasource:
-      url: jdbc:oracle:thin:@127.0.0.1:1521/ORCL
-      driver-class-name: oracle.jdbc.driver.OracleDriver
-      username: JOANNA
-      PASSWORD: whdkssk1
-
+    url: jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1
+    driver-class-name: oracle.jdbc.driver.OracleDriver
+    username: HOSPITAL
+    PASSWORD: oracle
+   
 server:
-  port: 8010
-
+  port: 8009
+ 
 mybatis:
-  configuration: 
-    map-underscore-to-camel-case: true 
+  configuration:
+    jdbc-type-for-null: NULL
+    map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-    jdbc-type-for-null: null
-    
-    
+
+jwt:
+  secret: y/qrnvTPymheFJ2qgD6i42DUT1VbYsE+NbRBbECEd3s=

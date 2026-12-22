@@ -7,8 +7,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.kh.semi.exception.DuplicateIdException;
 import com.kh.semi.exception.FailInsertMemberException;
 import com.kh.semi.member.model.dao.MemberMapper;
+import com.kh.semi.member.model.dto.MemberDto;
 import com.kh.semi.member.model.vo.Member;
-import com.kh.semi.member.modle.dto.MemberDto;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kh.semi.auth.model.dto.LoginRequestDto;
 import com.kh.semi.auth.model.service.AuthService;
+import com.kh.semi.member.model.dto.LoginResponseDto;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,8 +23,8 @@ public class AuthController {
 	private final AuthService authService;
 	
 	@PostMapping("/login")
-	public ResponseEntity<?> login(@Valid @RequestBody LoginRequestDto lrd){
-		authService.login(lrd);
-		return ResponseEntity.ok(null);
+	public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto lrd){
+		LoginResponseDto res = authService.login(lrd);
+		return ResponseEntity.ok(res);
 	}
 }
