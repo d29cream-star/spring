@@ -33,6 +33,13 @@ public class JwtFilter extends OncePerRequestFilter {
 	private final UserDetailsService userDetailsService;
 
 	@Override
+	protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+		return request.getRequestURI().equals("/api/auth/login")||
+			  ("POST".equals(request.getMethod()) && request.getRequestURI().equals("/api/members")); //로그인한 후 만료되고 다시 로그인 요청시, 토큰이 null이되지 않아 잘못된 예외처리가 진행됨, 이를 방지하기 위한 처리
+		
+	}
+	
+	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 

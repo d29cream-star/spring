@@ -28,7 +28,6 @@ public class AuthService {
 	private final TokenService tokenService;
 	
 	public LoginResponseDto login(LoginRequestDto lrd) {
-	
 		
 		Authentication auth = null;
 		try {
@@ -41,7 +40,7 @@ public class AuthService {
 			throw new CustomAuthenticationException("아이디 또는 비밀번호가 일치하지 않습니다.");
 		}
 		
-		CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();
+		CustomUserDetails user = (CustomUserDetails)auth.getPrincipal();//인증된 정보 꺼내기
 		log.info("로그인에 성공한 회원의 아이디 : {}, 이름 : {}", user.getUsername(), user.getMemberName());
 	
 		Map<String, String> tokens = tokenService.getTokens(user);
