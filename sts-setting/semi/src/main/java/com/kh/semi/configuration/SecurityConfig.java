@@ -45,6 +45,8 @@ public class SecurityConfig {
 		        	   requests.requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll();
 		        	   requests.requestMatchers("/api/admin").hasAuthority("ROLE_ADMIN");
 		        	   requests.requestMatchers("/error").permitAll(); //에러 확인을 쉽게하기 위해서
+		        	   
+		        	   requests.requestMatchers(HttpMethod.GET,"/api/boards/**", "/uploads/**").permitAll();
 		        	   requests.anyRequest().authenticated();
 		           }).exceptionHandling(e -> e.authenticationEntryPoint(
 		        		   new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
