@@ -27,8 +27,8 @@ public class LocalFileService implements FileService{
 		//파일 이름 바꾸기 
 		
 		
-		String originalFileName = file.getOriginalFilename();
-		String ext = originalFileName.substring(originalFileName.lastIndexOf("."));
+		String originalFilename = file.getOriginalFilename();
+		String ext = originalFilename.substring(originalFilename.lastIndexOf("."));
 		
 		String changeName = UUID.randomUUID() + ext;
 		Path targetLocation = this.fileLocation.resolve(changeName);//맥이랑 윈도우 /\모양 균일화 :원본파일명 붙이기
@@ -36,7 +36,7 @@ public class LocalFileService implements FileService{
 			Files.copy(file.getInputStream(), //어디서
 					   targetLocation, //어디로
 					   StandardCopyOption.REPLACE_EXISTING);// 이름이 같다면 덮어쓰기하는 옵션
-			return "http://localhost:8009/uploads/" + changeName;
+			return "http://localhost:8011/uploads/" + changeName;
 		} catch (IOException e) {
 			e.printStackTrace();
 			throw new RuntimeException("이상한 파일");

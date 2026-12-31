@@ -6,7 +6,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,7 +39,7 @@ public class BoardController {
 										    @AuthenticationPrincipal CustomUserDetails user,
 										    @RequestParam(name="file", required=false) MultipartFile file){
 		
-		log.info("게시글 정보 : {} , 파일정보 :{} , 사용자 아이디 :{}", brd, file.getOriginalFilename(), user.getUsername());
+		//log.info("게시글 정보 : {} , 파일정보 :{} , 사용자 아이디 :{}", brd, file.getOriginalFilename(), user.getUsername());
 		boardService.save(brd, file, user);
 		return ResponseEntity.status(HttpStatus.CREATED).build();
 	}
@@ -50,5 +52,20 @@ public class BoardController {
 	@GetMapping("/{boardNo}")
 	public ResponseEntity<BoardResponseDto> findByBoardNo(@PathVariable(name="boardNo") Long boardNo){
 		return ResponseEntity.ok(boardService.findByBoardNo(boardNo));
+	}
+	@PatchMapping("/{boardNo}")
+	public ResponseEntity<Void> updateBoard(@Valid BoardRequestDto brd,
+											@PathVariable(name="boardNo") Long boardNo,
+											@RequestParam(name="file", required=false) MultipartFile file,
+											@AuthenticationPrincipal CustomUserDetails user){
+		boardService.updateBoard(brd, boardNo, file, user);
+		return ResponseEntity.ok().build();
+		
+	}
+	@DeleteMapping("/{boardNo}")
+	public ResponseEntity<Void> deleteByBoardNo(@PathVariable(name="boardNo") Long boardNo ,
+												@AuthenticationPrincipal CustomUserDetails user){
+		boardService.deleteByBoardNo(boardNo, user);
+		return ResponseEntity.noContent().build();
 	}
 }

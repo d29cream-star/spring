@@ -53,7 +53,9 @@ public class SecurityConfig {
 		        	   requests.requestMatchers("/api/admin").hasAuthority("ROLE_ADMIN");
 		        	   requests.requestMatchers("/error").permitAll(); //에러 확인을 쉽게하기 위해서
 		        	   
-		        	   requests.requestMatchers(HttpMethod.GET,"/api/boards/**", "/uploads/**", "/api/comments").permitAll();
+		        	   //requests.requestMatchers(HttpMethod.GET,"/api/boards/**", "/uploads/**", "/api/comments","/api/chat").permitAll();
+		        	  // requests.requestMatchers(HttpMethod.PATCH,"/api/boards/**", "/uploads/**", "/api/comments").permitAll();
+		        	   requests.requestMatchers(HttpMethod.DELETE,"/api/boards/**", "/uploads/**", "/api/comments").permitAll();
 		        	   requests.anyRequest().authenticated();
 		           }).exceptionHandling(e -> e.authenticationEntryPoint(
 		        		   new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

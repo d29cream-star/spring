@@ -11,6 +11,7 @@ import com.kh.semi.board.model.dto.BoardRequestDto;
 import com.kh.semi.board.model.dto.BoardResponseDto;
 import com.kh.semi.board.model.vo.Board;
 import com.kh.semi.board.model.vo.BoardSummary;
+import com.kh.semi.exception.CustomAuthenticationException;
 import com.kh.semi.file.FileService;
 
 import lombok.RequiredArgsConstructor;
@@ -26,7 +27,7 @@ public class BoardService {
 	
 	public void save(BoardRequestDto brd, MultipartFile file, CustomUserDetails user) {
 		
-		String filePath = fileService.store(file);
+		//String filePath = fileService.store(file);
 
 		/*
 		Board board = Board.builder()
@@ -53,4 +54,40 @@ public class BoardService {
 	public BoardResponseDto findByBoardNo(Long boardNo) {
 		return BoardResponseDto.from(boardMapper.findByBoardNo(boardNo).orElseThrow(()-> new RuntimeException("잘못된 요청입니다.")));
 	}
+	public void updateBoard(BoardRequestDto brd, Long boardNo, MultipartFile file, CustomUserDetails user) {
+		/*BoardResponseDto board = findByBoardNo(boardNo);
+		
+		if(!board.getBoardWriter().equals(user.getUsername())) {
+			throw new CustomAuthenticationException("잘못된 요청입니다.");
+		}*/
+		validateUser(boardNo, user.getUsername());
+		
+		String filePath = null;
+		if(file != null) {
+			filePath = fileService.store(file);
+		}
+		/*Board updateBoard = Board.builder()
+							     .boardNo(boardNo)
+							     .boardTitle(brd.getBoardTitle())
+							     .boardContent(brd.getBoardContent())
+							     .fileUrl(filePath)
+							     .build();
+		*/
+		Board updateBoard = Board.of(brd, user.getUsername(), filePath);
+		boardMapper.updateBoard(updateBoard, boardNo);
+
+	}
+	public void deleteByBoardNo(Long boardNo, CustomUserDetails user) {
+		validateUser(boardNo, user.getUsername());
+		
+		boardMapper.deleteByBoardNo(boardNo);
+		
+	}
+	private void validateUser(Long boardNo, String username) {
+		BoardResponseDto board = findByBoardNo(boardNo);
+		if(!board.getBoardWriter().equals(username)) {
+			throw new CustomAuthenticationException("잘못된 요청입니다.");
+		}
+	}
+	
 }

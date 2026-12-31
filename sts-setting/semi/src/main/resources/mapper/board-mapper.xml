@@ -65,5 +65,31 @@
  	      STATUS = 'N'
  
  </select>
+ <update id="updateBoard">
+ UPDATE
+       SEMI_BOARD
+    SET
+    	BOARD_TITLE = #{board.boardTitle}
+      , BOARD_CONTENT = #{board.boardContent}
+      <if test="board.fileUrl != null">
+      ,	FILE_URL = #{board.fileUrl}
+      </if>
+  WHERE
+  	   STATUS = 'N'
+  	AND
+  	   BOARD_NO = #{boardNo}
  
+ </update>
+ 
+  <update id="deleteByBoardNo">
+ UPDATE
+       SEMI_BOARD
+    SET
+  	   STATUS = 'Y'
+  WHERE
+  	   STATUS = 'N'
+  	AND
+  	   BOARD_NO = #{boardNo}
+ 
+</update>
  </mapper>
