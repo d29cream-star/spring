@@ -12,7 +12,7 @@ import lombok.Value;
 	private String memberPwd;
 	private String memberName;
 	private String role;
-	private String statue;
+	private String status;
 	private Date createDate;
 	
 	public static Member create(String memberId, String hashedPwd, String memberName) {

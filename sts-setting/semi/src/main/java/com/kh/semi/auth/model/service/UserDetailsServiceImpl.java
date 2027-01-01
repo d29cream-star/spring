@@ -39,7 +39,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 				                .username(user.getMemberId())
 				                .password(user.getMemberPwd())// 암호문
 				                .memberName(user.getMemberName())
-				                .status(user.getStatue())
+				                .status(user.getStatus())
 				                .createDate(user.getCreateDate())
 				                .authorities(List.of(new SimpleGrantedAuthority(user.getRole())))
 				                .build();
